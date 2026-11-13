@@ -1,0 +1,66 @@
+---
+id: ps-s1d5dadb0509b
+title: Sipariş Onay Görünümünü Ödeme Durumundan Ayırmak Çözümü
+tur: kaynak açıklaması
+seviye: practitioner
+on_kosullar:
+- A06-03
+- AP03
+kaynaklar:
+- https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-insufficient-workflow-validation
+kaynak_kontrol_tarihi: '2026-10-30'
+urun_surumu: null
+edition: null
+kaynak_notundaki_gecmis_dogrulama: kaynak temelli çözüm; canlı lab yok
+---
+
+> **Yayın notu:** Bağımsız Türkçe öğrenme notudur. Kaynak açıklaması, geçmiş yerel örnek ve gerçek lab sonucu farklıdır; bu yayında canlı lab doğrulanmadı. Ayrı proje/kanıt dosyaları dağıtılmıyor.
+
+**Ön koşullar:** [A06-03](../academy/ps-a06-03.md), [AP03](../uygulamalar/ps-ap03.md)
+
+**Seviye:** practitioner  
+**Kaynak kontrol tarihi:** 2026-10-30  
+**Kaynak notundaki geçmiş doğrulama:** kaynak temelli çözüm; canlı lab yok  
+
+# Sipariş Onay Görünümünü Ödeme Durumundan Ayırmak Çözümü
+
+## Kaynak çözümü ile gözlemi ayır
+
+[Resmî açıklama ve Solution](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-insufficient-workflow-validation) okundu. Aşağıdaki anlatım özgün bir öğretim sentezidir; başarılı canlı lab kaydı değildir. [Spoilersız rehbere dön](../lab-rehberleri/ps-l1d5dadb0509b.md).
+
+## Kaynak akışı
+
+Kaynak çözüm normal, uygun fiyatlı bir alışverişte checkout sonrası order-confirmation isteğini kaydeder. Yeni sepet oluşturulduktan sonra önceki onay isteği tekrarlandığında maliyet düşülmeden sipariş tamamlanabilmektedir. Labın hedef ürününü bu yanlış sıra ile almak tamamlanma koşuludur. Burada sipariş veya bakiye işlemi gerçekleştirilmedi.
+
+## Kök neden ve güven sınırı
+
+HTTP redirect zinciri güvenilir durum makinesi değildir. Kullanıcının son URL’ye ulaşması, o sepete ait ödeme ve ön koşulların tamamlandığını kanıtlamaz. GET görünümünün iş eylemi yapması ek bir tasarım sorunu olabilir; asıl inceleme güncel sipariş instance’ı ve revizyonudur.
+
+## Kontrol ve örnek aktarımı
+
+Özgün sıra taslağı draft→checked→paid→confirmed olsun. paid olmadan confirmed isteği ret beklenir. AP03’ün revizyona bağlı onay modeli eski kararın yeni içeriğe taşınmamasını ağsız olarak sınar; gerçek ödeme veya bu labın runtime kanıtı değildir.
+
+## Başarısızlık teşhisi
+
+Önce aynı normal akışın hâlâ çalıştığını kontrol et. Oturum değişmesi, önceki denemeden kalan durum, yanlış nesne/revizyon veya yapılmamış ara adım farkı açıklayabilir. Seçilen hipoteze göre response içeriği ile gerçek son durumu birlikte değerlendir; başka aktörün sonucu ile kendi aktörünü karıştırma. Kaynak labın özel koşulunu bütün uygulamalar için genelleme.
+
+## Düzeltme ve yeniden test
+
+Son görünüm sunucudaki tamamlanmış işlemi okusun; ödeme ve sipariş geçişi doğru instance/revizyondaki ön koşullara bağlı olsun. Replay politikası açık tanımlanmalı. Ret halinde yeni sipariş oluşmaması ve bakiye/teslimatın tutarlı kalması yeniden ölçülmelidir.
+
+## Alıştırmanın gerekçeli cevabı
+
+Hayır. Sayfa gösterimi ile sipariş kaydı, ödeme ve teslimat durumu farklı kanıtlardır.
+
+İlgili dersler: [A06-03 - Zaman Revizyon ve Alan Kurallarında Karar Bağını Korumak](../academy/ps-a06-03.md) · [AP03 - MFA ve Revizyona Bağlı Onay için Yerel Durum Makineleri](../uygulamalar/ps-ap03.md)
+
+**Doğrulama:** Kaynak temelli çözüm hazırlandı. Bu notun labı çalıştırılmadı; satın alma, hesap değiştirme/silme, e-posta gönderme, token/cookie üretimi veya tekrar otomasyonu yapılmadı. AP03/AP06 gibi yerel modellerin sonuçları yalnız kendi dar sözleşmelerine aittir. Kullanıcı öğrenmesi ve Academy hesabı bilinmiyor.
+
+## Gezinme
+
+[Ana harita](../../README.md) · [Öğrenme yolları](../../BASLANGIC.md) · [Doğrulama ve açıklar](../../KAPSAM.md)
+
+
+## Kaynak bağlantıları
+
+- [portswigger.net](https://portswigger.net/web-security/logic-flaws/examples/lab-logic-flaws-insufficient-workflow-validation)
