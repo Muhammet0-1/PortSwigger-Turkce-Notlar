@@ -24,6 +24,6 @@ Bu sürüm 887 not içerir. 273 lab rehberi, 267 kaynak temelli açıklama ve 6 
 
 Kod örnekleri pasif metin olarak gösterilir. Mermaid şemaları kaynak koduyla sunulur; otomatik çalıştırılmaz. Bazı yerel çalıştırma adımları kişisel dizinler içerdiği için çıkarıldı; bu dağıtım eksiksiz çalıştırılabilir proje paketi değildir. Notlardaki önceki yerel test gözlemleri bu yayın turunda yeniden çalıştırılmadı.
 
-Kaynak açıklamaları özgün Türkçe öğretim anlatımlarıdır; üçüncü taraf makale/transkript/ekran görüntüsü/logo dağıtılmaz. Kaynak göstermek yeniden basım izni vermez. Bu derleme için isteğe bağlı yeni bir açık kaynak lisansı seçilmedi.
+Kaynak açıklamaları özgün Türkçe öğretim anlatımlarıdır; üçüncü taraf makale/transkript/ekran görüntüsü/logo dağıtılmaz. Kaynak göstermek yeniden basım izni vermez. Bu notlardaki özgün Türkçe anlatımlar [CC BY-NC-SA 4.0](LICENSE) lisansıyla paylaşılır: kaynak göstererek kopyalayabilir ve uyarlayabilirsin; ticari kullanım yoktur, uyarlamalar aynı lisansla paylaşılır. Lisans yalnız bu derlemenin özgün metnini kapsar; PortSwigger ve diğer üçüncü taraf materyallerinin hakları sahiplerindedir.
 
 [Başlangıç](BASLANGIC.md) · [Genel giriş](README.md)

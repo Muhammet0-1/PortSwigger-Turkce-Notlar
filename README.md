@@ -18,3 +18,7 @@ Bunlar kişisel çalışma notlarıdır; PortSwigger'ın resmî Türkçe yayın�
 - [Markdown ZIP indir](https://lordms.net/downloads/portswigger-turkce-notlar.zip)
 
 Bu sürüm **887 not** içerir: 273 lab rehberi, 267 kaynak temelli açıklama, 6 kaynak-sınırı notu ve 341 ders/uygulama/başvuru notu. Bunlar çözülmüş lab sayıları değildir.
+
+## Lisans
+
+Özgün Türkçe not metinleri [CC BY-NC-SA 4.0](LICENSE) ile paylaşılır. Üçüncü taraf materyallerin hakları sahiplerindedir; ayrıntı [Kapsam](KAPSAM.md) sayfasında.
